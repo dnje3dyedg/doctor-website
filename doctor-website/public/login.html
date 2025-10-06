@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Login</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:Arial, sans-serif; background:#f2f2f2;}
+.container{max-width:400px; margin:50px auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 8px 15px rgba(0,0,0,0.1);}
+h2{text-align:center; color:#27AE60;}
+input{width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc;}
+button{width:100%; padding:10px; background:#27AE60; color:white; border:none; border-radius:5px; cursor:pointer; margin-bottom:10px;}
+button:hover{background:#219150;}
+.forgot{background:none; color:#27AE60; border:none; cursor:pointer; text-decoration:underline; display:block; margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Patient Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+    <button class="forgot" onclick="forgotPassword()">Forgot Password?</button>
+    <p style="text-align:center;">Don't have an account? <a href="register.html">Register Here</a></p>
+</div>
+
+<script>
+// Validate email format
+function isValidEmail(email){
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+// ----------------- Login -----------------
+function login(){
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    if(!email || !password){
+        alert("Please enter email and password.");
+        return;
+    }
+
+    if(!isValidEmail(email)){
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    const user = JSON.parse(localStorage.getItem(email));
+    if(user && user.password === password){
+        alert("Login successful!");
+        localStorage.setItem('loggedInUser', email);
+        window.location.href = "contact.html"; // Redirect to appointment page
+    } else{
+        alert("Invalid email or password!");
+    }
+}
+
+// ----------------- Forgot Password -----------------
+function forgotPassword(){
+    const email = prompt("Enter your registered email for password reset:");
+    if(!email){
+        alert("Email is required.");
+        return;
+    }
+
+    if(!isValidEmail(email)){
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    const user = JSON.parse(localStorage.getItem(email));
+    if(user){
+        const newPassword = prompt("Enter your new password:");
+        if(!newPassword){
+            alert("Password cannot be empty.");
+            return;
+        }
+        user.password = newPassword;
+        localStorage.setItem(email, JSON.stringify(user));
+        alert("Password reset successfully! You can now login with the new password.");
+    } else{
+        alert("No user found with this email.");
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Rajkumar | Book Appointment</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family: Arial, sans-serif; background: #f2f2f2; }
+nav { background: #27AE60; color: white; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+nav a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; }
+.hero { background: #e6f7ee; padding: 20px; text-align: center; }
+.hero h1 { color: #27AE60; }
+section { background: white; margin: 20px auto; max-width: 600px; padding: 20px; border-radius: 10px; box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+input, textarea { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+button { padding: 10px 20px; background: #27AE60; color: white; border: none; border-radius: 5px; cursor: pointer; }
+button:hover { background: #219150; }
+#responseMsg { color: green; font-weight: bold; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo"><h2>Dr. Rajkumar</h2></div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="medical.html">Medical</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Book Appointment</h1>
+</header>
+
+<section>
+    <h2>Step 1: Pay ₹500 via UPI/PhonePe</h2>
+    <p>Scan the QR code below using PhonePe, Google Pay, or any UPI app:</p>
+    <div style="text-align:center; margin:20px 0;">
+        <img src="qr.jpg" alt="UPI QR Code" style="width:250px; border:2px solid #27AE60; border-radius:10px;">
+    </div>
+</section>
+
+<section>
+    <h2>Step 2: Fill Appointment Form</h2>
+    <form id="appointmentForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="tel" name="phone" placeholder="Your Phone Number" required>
+        <textarea name="message" rows="3" placeholder="Message / Appointment Details" required></textarea>
+        <button type="submit">Submit Appointment</button>
+    </form>
+    <p id="responseMsg"></p>
+</section>
+
+<section>
+    <h2>Clinic Location</h2>
+    <p style="text-align:center;">123 Health Street, Wellness City, India</p>
+    <div style="text-align:center; margin-top:20px;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!..." width="80%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+</section>
+
+<footer style="text-align:center; margin:20px;">&copy; 2025 Dr. Rajkumar Clinic | All Rights Reserved</footer>
+
+<script>
+// ------------------- Appointment Form Submission -------------------
+document.getElementById('appointmentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById("responseMsg").innerText = "✅ Appointment submitted successfully! Make sure you paid ₹500 via UPI.";
+    this.reset();
+});
+</script>
+
+</body>
+</html>
